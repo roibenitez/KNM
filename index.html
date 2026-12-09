@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es" data-theme="K">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuestra trama 2026 · Knowledge Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Archivo:wght@800;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="banner">
+    <span class="banner__brand">Knowledge Management <small>Product Portfolio Team</small></span>
+    <nav class="banner__nav" id="nav" aria-label="Momentos de la experiencia"></nav>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <div id="spinner" class="spinner" hidden>
+    <div class="spinner__box" role="status" aria-live="polite">
+      <svg class="spinner__yarn" viewBox="0 0 220 220" aria-hidden="true">
+        <g class="spinner__ball">
+          <circle cx="110" cy="110" r="70" class="spinner__fill"/>
+          <path d="M50 90 Q110 60 170 95" /><path d="M45 115 Q110 85 175 120" />
+          <path d="M55 140 Q110 115 165 145" /><path d="M90 45 Q70 110 95 175" />
+        </g>
+        <path class="spinner__tail" d="M175 150 Q200 190 150 205 Q110 215 80 200" />
+      </svg>
+      <p class="spinner__title">Knowledcito está tejiendo…</p>
+      <p class="spinner__msg" id="spinner-msg"></p>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
