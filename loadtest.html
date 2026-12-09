@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-theme="K" data-mode="day">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba de carga · Nuestra trama 2026</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .lt { max-width: 860px; } .lt table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; }
+    .lt td, .lt th { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+    .lt .ok { color: #7CF29A; font-weight: 700; } .lt .bad { color: #FFB3A7; font-weight: 700; }
+    .lt progress { width: 100%; height: 14px; }
+  </style>
+</head>
+<body>
+  <header class="banner"><span class="banner__brand">Knowledge Management <small>Prueba de carga</small></span></header>
+  <main class="lt">
+    <h1>Prueba de carga</h1>
+    <p class="lead">Simula a <b id="n">40</b> personas respondiendo y mirando resultados al mismo tiempo contra tu Apps Script real. Tarda 1 o 2 minutos. No usa la IA ni las galletitas.</p>
+    <p class="hint">Crea filas de prueba (ids que empiezan con "prueba_"). Al terminar, ejecuta <b>borrarPruebas</b> en Apps Script.</p>
+    <button class="btn" id="go">Iniciar prueba</button>
+    <p id="status" class="hint"></p><progress id="bar" value="0" max="1" hidden></progress>
+    <div id="out"></div>
+  </main>
+  <script type="module">
+    import { API_URL } from './config.js';
+    const N = +(new URLSearchParams(location.search).get('n') || 40);
+    document.getElementById('n').textContent = N;
+    const stats = { save: [], collective: [] }, errs = { save: 0, collective: 0 };
+    let done = 0, total = 0;
+    const bar = document.getElementById('bar'), status = document.getElementById('status');
+    async function timed(kind, fn) {
+      const t = performance.now();
+      try { const r = await fn(); if (!r || r.ok === false) throw new Error((r && r.error) || 'sin respuesta'); stats[kind].push(performance.now() - t); }
+      catch (e) { errs[kind]++; console.warn(kind, e); }
+      done++; bar.value = done / total;
+    }
+    const post = (body) => fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then((r) => r.json());
+    const get = () => fetch(API_URL + '?action=collective').then((r) => r.json());
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    async function person(i) {
+      await wait(Math.random() * 3000);
+      const id = 'prueba_' + i + '_' + Date.now().toString(36);
+      const steps = [{ name: 'Prueba ' + (i + 1), form: 'neutro' }, { answers: { liked: 'Una escena de prueba ' + i } }, { answers: { hard: 'Algo difícil de prueba' } },
+        { answers: { q_tuesday: i % 4, q_phrase: (i + 1) % 4, q_object: (i + 2) % 4 }, role: 'Tejido', x: .2, y: -.1 }, { answers: { sp1: i % 5, sp2: 2, sp3: 3, sp4: 1 } }, { answers: { word2027: 'Prueba', attract: 'Calma', done2026: true } }];
+      for (const p of steps) { await timed('save', () => post({ action: 'save', id, patch: p })); await timed('collective', get); await wait(800 + Math.random() * 1500); }
+    }
+    const pct = (a, p) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : 0; };
+    const sec = (ms) => (ms / 1000).toFixed(1) + ' s';
+    document.getElementById('go').onclick = async (e) => {
+      e.target.disabled = true; bar.hidden = false; total = N * 12; status.textContent = `Simulando ${N} personas…`;
+      const t0 = performance.now();
+      await Promise.all(Array.from({ length: N }, (_, i) => person(i)));
+      const row = (k, label) => `<tr><td>${label}</td><td>${stats[k].length}</td><td class="${errs[k] ? 'bad' : 'ok'}">${errs[k]}</td><td>${sec(pct(stats[k], .5))}</td><td>${sec(pct(stats[k], .95))}</td><td>${sec(Math.max(0, ...stats[k]))}</td></tr>`;
+      const bad = errs.save + errs.collective, slow = pct(stats.save, .95) > 8000;
+      document.getElementById('out').innerHTML = `<table><tr><th>Operación</th><th>OK</th><th>Errores</th><th>Típico</th><th>95% debajo de</th><th>Peor</th></tr>
+        ${row('save', 'Guardar una respuesta')}${row('collective', 'Ver resultados del equipo')}</table>
+        <p class="lead ${bad || slow ? 'bad' : 'ok'}">${bad ? 'Hubo errores: revisa la consola del navegador y avísame.' : slow ? 'Funciona, pero algunos guardados tardan. Como se guardan en segundo plano, la persona no lo nota.' : 'Todo bien: aguanta a ' + N + ' personas a la vez.'}</p>
+        <p class="hint">Duración total: ${sec(performance.now() - t0)}. Ahora ejecuta <b>borrarPruebas</b> en Apps Script para borrar estas filas.</p>`;
+      status.textContent = 'Prueba terminada.';
+    };
+  </script>
+</body>
+</html>
