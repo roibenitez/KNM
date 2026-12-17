@@ -421,7 +421,7 @@ export function personalMatrix(svgEl, me, others) {
   svg.append('line').attr('y1', MH / 2).attr('y2', MH / 2).attr('x1', 0).attr('x2', MW).attr('stroke', color('--line'));
   const ax = (x, y, t, a) => svg.append('text').attr('x', x).attr('y', y).attr('text-anchor', a).attr('font-size', 12).style('fill', color('--muted')).text(t);
   ax(MW / 2, 14, 'explorar', 'middle'); ax(MW / 2, MH - 4, 'sostener', 'middle');
-  others.filter((p) => p.x !== '' && p.x != null).forEach((p) => svg.append('circle').attr('cx', px(+p.x)).attr('cy', py(+p.y)).attr('r', 5).attr('fill', roleColor(p.role)).attr('opacity', .35));
+  others.filter((p) => p.x !== '' && p.x != null).forEach((p) => svg.append('circle').attr('cx', px(+p.x)).attr('cy', py(+p.y)).attr('r', 6).attr('fill', roleColor(p.role)).attr('opacity', .75));
   if (me.x == null || me.x === '') return;
   const cx = px(+me.x), cy = py(+me.y);
   svg.append('circle').attr('class', 'mepulse').attr('cx', cx).attr('cy', cy).attr('r', 14).attr('fill', 'none').attr('stroke', color('--ink')).attr('stroke-width', 2);

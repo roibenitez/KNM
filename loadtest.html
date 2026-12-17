@@ -30,8 +30,13 @@
     const bar = document.getElementById('bar'), status = document.getElementById('status');
     async function timed(kind, fn) {
       const t = performance.now();
-      try { const r = await fn(); if (!r || r.ok === false) throw new Error((r && r.error) || 'sin respuesta'); stats[kind].push(performance.now() - t); }
-      catch (e) { errs[kind]++; console.warn(kind, e); }
+      // Igual que la app: hasta 3 intentos con una pausa creciente. Solo cuenta como error si fallan los 3.
+      let last;
+      for (let k = 0; k < 3; k++) {
+        try { const r = await fn(); if (!r || r.ok === false) throw new Error((r && r.error) || 'sin respuesta'); stats[kind].push(performance.now() - t); last = null; break; }
+        catch (e) { last = e; await wait(800 * (k + 1)); }
+      }
+      if (last) { errs[kind]++; console.warn(kind, last); }
       done++; bar.value = done / total;
     }
     const post = (body) => fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then((r) => r.json());

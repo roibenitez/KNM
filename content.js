@@ -14,12 +14,51 @@ export const ROLE_XY = { 'Exploración': [-1, 1], 'Conexión': [1, 1], 'Arquitec
 export const KM = ['Crear', 'Documentar', 'Compartir', 'Conectar', 'Reusar'];
 
 // Equipo de Knowledge Management (para elegir a quién agradecer).
-export const TEAM = ['Brandow Brusly Leon Rodriguez', 'Cristina Choque', 'Leonar Santiago Castro', 'Pablo Alvarez Ojeda', 'Diego Mateus',
-  'Fernando Cuervo', 'Juan Camilo Gomez', 'Manuel Alaminos Domínguez', 'Ricardo Ospina', 'Tatiana Herszlikowicz', 'Julian Florez', 'Santiago García',
-  'Tatiana Cuellar', 'Roi Benitez', 'María Fernanda Martinez', 'Florinel Daniel Micu', 'Jonattan Guerrero', 'Jimena Salinas', 'Juan Manuel Lopez Manfre',
-  'Giledys Rivas', 'Martin Lagues', 'Gabriela Reygadas', 'Pablo Lopez Ortega', 'Javier Salazar', 'Javier Fernandez Sanchez', 'Luis Madrid', 'Bibiana Mora',
-  'Jonathan Villamil', 'Jose Alberto Perez Rosales', 'Evert Anderson Huamani Lopez', 'Francisco Escandon', 'Luis Babativa', 'Diana Lopez Figueroa',
-  'Martin Abraham De Lara Medina', 'Fernando Cueva Toussain', 'Chrystian Sanchez'];
+export const TEAM = [
+  'Brandow Brusly Leon Rodriguez',
+  'Cristina Choque',
+  'Leonar Santiago Castro',
+  'Pablo Alvarez Ojeda',
+  'Marco Hernandez',
+  'Paul Vanegas',
+  'Diego Mateus',
+  'Fernando Cuervo',
+  'Juan Camilo Gomez',
+  'Manuel Alaminos Domínguez',
+  'Ricardo Ospina',
+  'Tatiana Herszlikowicz',
+  'Julian Florez',
+  'Santiago García',
+  'Tatiana Cuellar',
+  'Roi Benitez',
+  'María Fernanda Martinez',
+  'Florinel Daniel Micu',
+  'Jonattan Guerrero',
+  'Jimena Salinas',
+  'Juan Manuel Lopez Manfre',
+  'Giledys Rivas',
+  'Martin Lagues',
+  'Gabriela Reygadas',
+  'Pablo Lopez Ortega',
+  'Javier Salazar',
+  'Javier Fernandez Sanchez',
+  'Luis Madrid',
+  'Bibiana Mora',
+  'Jonathan Villamil',
+  'Jose Alberto Perez Rosales',
+  'Evert Anderson Huamani Lopez',
+  'Francisco Escandon',
+  'Luis Babativa',
+  'Diana Lopez Figueroa',
+  'Martin Abraham De Lara Medina',
+  'Fernando Cueva Toussain',
+  'Chrystian Sanchez',
+  'Martin Amarayo',
+  'Luis Alberto Diaz Gonzalez Gonzalez',
+  'Juan David Diaz Ovalle',
+  'Rocio Chica',
+  'Luis Paulino'
+];
 
 /** Normaliza un nombre: minúsculas, sin tildes ni espacios extra. */
 export const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-zñ\s]/g, ' ').replace(/\s+/g, ' ').trim();

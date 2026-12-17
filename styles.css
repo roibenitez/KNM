@@ -465,3 +465,6 @@ main { max-width: 1240px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) clamp(
 .thanks__item { background: var(--soft); border-radius: 16px; padding: 14px 16px; border-left: 0; }
 .thanks__why { margin: 0 0 6px; font-size: 17px; line-height: 1.4; }
 .thanks__from { font-size: 14px; color: var(--c-exp); font-weight: 700; }
+
+.teamline { margin: 0 0 4px; font-size: 17px; }
+.teamline b { color: var(--c-exp); }

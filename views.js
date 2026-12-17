@@ -139,11 +139,10 @@ export function board2026(onNext) {
   k4.classList.add('kpi--word');
   const themes = [['liked', 'Lo que más nos gustó'], ['hard', 'Lo que más nos costó'], ['surprised', 'Lo que nos sorprendió']]
     .map(([key, t]) => { const box = h('div'); const p = panel(t, 4, box); p.key = key; p.box = box; return p; });
-  const credits = panelSvg(); const pCredits = panel('La red de gracias', 12, credits, h('div', { class: 'hint' }, 'Cada línea va de quien agradece a quien recibe. Pasa el mouse por un punto para ver quién es.'));
   const buzzBox = h('div'); const pBuzz = panel('Ranking de buzzwords', 6, buzzBox);
   const kmBox = h('div'); const pKm = panel('Nuestro aporte al conocimiento', 6, kmBox);
   const specBox = h('div', { class: 'specs specs--res' }); const pSpec = panel('Cómo somos · preguntas de espectro', 12, specBox);
-  app().append(hd, h('div', { class: 'board' }, h('div', { class: 'kpis', style: '--span:12' }, k1, k2, k3, k4), ...themes, pBuzz, pKm, pCredits, pSpec), nextBar(onNext, 'Ver la matriz de roles →'));
+  app().append(hd, h('div', { class: 'board' }, h('div', { class: 'kpis', style: '--span:12' }, k1, k2, k3, k4), ...themes, pBuzz, pKm, pSpec), nextBar(onNext, 'Ver los agradecimientos →'));
   let first = true;
   const stopAI = aiLoop();
   const stop = live((d) => {
@@ -156,8 +155,6 @@ export function board2026(onNext) {
     k1.set(doneCount(d)); k2.set(pairs.length); k3.set(new Set(ppl.map((p) => String((p.a || {}).buzz || '').trim().toLowerCase()).filter(Boolean)).size);
     k4.set(buzz[0] ? buzz[0].t : '…');
     themes.forEach((p) => { fillRank(p.box, fix(A[p.key]).slice(0, 5)); p.sub(tilde((A.headlines || {})[p.key] || '')); });
-    if (ppl.length) viz.creditsNet(credits, ppl);
-    pCredits.sub(pairs.length ? `${pairs.length} kudos cruzaron el equipo` : '');
     fillRank(buzzBox, buzz.slice(0, 6)); pBuzz.sub(A.buzzComment || '');
     const km = countBy(ppl.map((p) => (p.a || {}).km));
     fillRank(kmBox, KM.map((t) => ({ t, n: km[t] || 0 })).filter((x) => x.n).sort((a, b) => b.n - a.n));
@@ -180,7 +177,7 @@ export function kudos(onNext) {
   const hd = head('Los resultados', 'Kudos del equipo', (d) => `${allKudos(d).length} kudos · se actualiza solo`);
   const wall = h('div', { class: 'ribbons' });
   app().append(hd, h('div', { class: 'say' }, mascot('party', 64), h('p', { class: 'say__txt' }, 'Estos son los kudos que nos dimos este año. Pasa el mouse sobre una cinta para frenarla y leer con calma: alguno es para ti.')),
-    wall, nextBar(onNext, 'Ver nuestro 2027 →'));
+    wall, nextBar(onNext, 'Ver nuestro árbol 2027 →'));
   const card = (k, cols) => h('article', { class: 'kudo', style: `--k:${cols[k.seed % 5]}` },
     h('div', { class: 'kudo__to' }, 'Para ', h('b', {}, k.to)), h('p', { class: 'kudo__why' }, `“${k.why}”`), h('div', { class: 'kudo__from' }, `de ${k.from}`));
   return live((d) => {

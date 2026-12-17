@@ -34,6 +34,7 @@ const KM_TXT = {
 export function tuHilo(onNext) {
   const ficha = h('p', { style: 'margin:0' }, '…');
   const mx = svgEl('pmatrix');
+  const teamLine = h('p', { class: 'teamline' }, '…');
   // Las gracias que esta persona recibió del equipo (se muestra solo si hay alguna).
   const thanksList = h('div', { class: 'thanks' });
   const thanksTitle = h('div', { class: 'card__k' }, 'Las gracias que recibiste');
@@ -54,13 +55,24 @@ export function tuHilo(onNext) {
       h('div', { class: 'card', style: `border-color:${roleColor(role())}` }, h('div', { class: 'card__k' }, 'Tu rol'),
         h('div', { class: 'card__role', style: `color:${roleColor(role())}` }, roleLabel), h('div', {}, featLabel), ficha,
         h('div', { class: 'role-what' }, h('div', { class: 'card__k' }, 'Qué significa este rol'), h('p', { style: 'margin:0' }, ROLE_TXT[role()] || ''))),
-      h('div', { class: 'card' }, h('div', { class: 'card__k' }, 'Tu lugar en la trama'), mx,
-        h('div', { class: 'hint' }, 'Arriba: explorar · abajo: sostener · izquierda: ideas y sistemas · derecha: personas. Los puntos tenues son el resto del equipo.')),
+      h('div', { class: 'card' }, h('div', { class: 'card__k' }, 'Tu lugar en la trama'), teamLine, mx,
+        h('div', { class: 'hint' }, 'Arriba: explorar · abajo: sostener · izquierda: ideas y sistemas · derecha: personas. Cada punto es alguien del equipo, con el color de su rol.')),
       h('div', { class: 'card', style: 'grid-column: 1 / -1' }, h('div', { class: 'card__k' }, 'Tu aporte al conocimiento'), h('div', { class: 'card__role', style: 'color:var(--c-arq)' }, S.answers.km || '—'),
         h('p', { style: 'margin:0;font-size:18px' }, KM_TXT[S.answers.km] || 'Así le diste forma al conocimiento del equipo este año.')),
       thanksCard),
     nextBar(onNext, 'Consultar al oráculo →'));
-  const stopMx = live((d) => viz.personalMatrix(mx, { x: S.x, y: S.y, role: role() }, (d.people || []).filter((p) => p.id !== S.id && p.role)));
+  const stopMx = live((d) => {
+    const others = (d.people || []).filter((p) => p.id !== S.id && p.role);
+    viz.personalMatrix(mx, { x: S.x, y: S.y, role: role() }, others);
+    // "Somos un equipo X% <rol>": el rol más común del equipo (contándote).
+    const all = others.map((p) => p.role).concat(role() ? [role()] : []);
+    if (!all.length) { teamLine.textContent = ''; return; }
+    const cnt = {}; all.forEach((r) => { cnt[r] = (cnt[r] || 0) + 1; });
+    const [topR, topN] = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+    const pct = (n) => Math.round((n / all.length) * 100);
+    const mine = role() && role() !== topR ? ` Tu rol, ${role()}, es el ${pct(cnt[role()] || 0)}% del equipo.` : (role() ? ' Y tú eres parte de esa mayoría.' : '');
+    teamLine.replaceChildren(h('b', {}, `Somos un equipo ${pct(topN)}% ${topR}.`), mine);
+  });
   withSpinner(personalText('ficha')).then((t) => { ficha.textContent = t || 'Este año sumaste hilos que sostienen la trama. Gracias por eso.'; });
   return stopMx;
 }

@@ -50,6 +50,8 @@ export function push(patch) {
   return Promise.resolve({ ok: true });
 }
 if (S.unsynced && S.name) send(snapshot());
+// Si algún envío falló (servidor ocupado), se reintenta solo cada 15 segundos hasta que entre.
+setInterval(() => { if (S.unsynced && S.name) send(snapshot()); }, 15000);
 
 /* ---------- Datos colectivos con actualización automática ---------- */
 export const C = { data: null, listeners: new Set(), timer: null };

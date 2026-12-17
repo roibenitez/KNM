@@ -21,10 +21,8 @@ export const STEPS = [
   { id: 'spectrum', nav: 'Tus respuestas', q: true, run: () => V.spectrum(next('ch3')) },
   { id: 'ch3', nav: 'Tus respuestas', q: true, run: () => chat('2027 · Lo que vamos a tejer', CH3, 'gate') },
   { id: 'gate', nav: 'Resultados', night: true, run: () => V.gate(next('board2026')) },
-  { id: 'board2026', nav: 'Resultados', night: true, run: () => V.board2026(next('matrix')) },
-  { id: 'matrix', nav: 'Resultados', night: true, run: () => V.matrixView(next('kudos')) },
-  { id: 'kudos', nav: 'Resultados', night: true, run: () => V.kudos(next('board2027')) },
-  { id: 'board2027', nav: 'Resultados', night: true, run: () => V.board2027(next('manifesto')) },
+  { id: 'board2026', nav: 'Resultados', night: true, run: () => V.board2026(next('kudos')) },
+  { id: 'kudos', nav: 'Resultados', night: true, run: () => V.kudos(next('manifesto')) },
   { id: 'manifesto', nav: 'Resultados', night: true, run: () => V.manifesto(next('tapiz')) },
   { id: 'tapiz', nav: 'Resultados', night: true, run: () => V.tapizView(next('hilo')) },
   { id: 'hilo', nav: 'Tu cierre', night: true, run: () => P.tuHilo(next('oracle')) },
@@ -36,7 +34,11 @@ const NAVS = ['Inicio', 'Tus respuestas', 'Resultados', 'Tu cierre'];
 
 function next(id) { return () => go(id); }
 let stopLive = null;
+// Pantallas que ya no existen: quien había quedado ahí sigue desde la siguiente.
+const MOVED = { matrix: 'kudos', board2027: 'manifesto' };
+if (MOVED[S.step]) S.step = MOVED[S.step];
 export function go(id, fromHistory = false) {
+  if (MOVED[id]) id = MOVED[id];
   if (!STEPS.some((s) => s.id === id)) id = 'intro';
   if (!S.done.includes(S.step)) S.done.push(S.step);
   S.step = id; persist();
